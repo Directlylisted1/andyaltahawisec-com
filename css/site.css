@@ -31,6 +31,9 @@
 .masthead-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-lg); margin: 0; padding: var(--space-sm) 0; list-style: none; }
 .masthead-nav a { padding: var(--space-2xs) 0; font-weight: 500; font-size: var(--text-sm); text-decoration: none; }
 .masthead-nav a:hover, .masthead-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.masthead-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-xl); margin: calc(-1 * var(--space-xs)) 0 0; padding-bottom: var(--space-sm); font-size: var(--text-sm); }
+.masthead-contact a { color: var(--color-ink-2); text-decoration: none; }
+.masthead-contact a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .nav-toggle { display: none; }
 
 /* ---------- hero (banner marquee) ---------- */

@@ -267,6 +267,10 @@ def shell(slug, h1, content, crumb_extra=None, extra_head=""):
         {nav_html}
       </ul>
     </nav>
+    <p class="masthead-contact">
+      <a href="mailto:info@directlylisted.com">info@directlylisted.com</a>
+      <a href="https://wa.me/19495292500?text=Hello%20Mr.%20Altahawi%2C%20I%20would%20like%20to%20discuss%20a%20listing%20%2F%20filing%20matter.">WhatsApp +1 949-529-2500</a>
+    </p>
   </div>
 </header>
 
