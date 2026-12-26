@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: andyaltahawisec-com
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    domains:
+      - andyaltahawisec.com
+      - www.andyaltahawisec.com
