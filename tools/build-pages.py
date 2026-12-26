@@ -91,12 +91,25 @@ def clean_dashes(text):
 
 
 def swap_image(slug, content):
-    if slug not in IMG:
-        return content
-    f, cap = IMG[slug]
-    fig = (f'<figure class="img-frame"><img src="/img/gallery/{f}" alt="{cap}" loading="lazy" width="1600" height="1067">'
-           f"<figcaption>{cap}</figcaption></figure>")
-    return re.sub(r'<figure class="img-frame">.*?</figure>', fig, content, count=1, flags=re.S)
+    """Strip the page's inline image out of the prose; it moves to the rail."""
+    fig = ""
+    if slug in IMG:
+        f, cap = IMG[slug]
+        fig = (f'<figure class="card"><img src="/img/gallery/{f}" alt="{cap}" loading="lazy" width="1600" height="1067">'
+               f"<figcaption><b>{cap}</b></figcaption></figure>")
+    content = re.sub(r'<figure class="img-frame">.*?</figure>', "", content, count=1, flags=re.S)
+    return content, fig
+
+
+RAIL_CARD = '''<div class="rail-card">
+      <p class="rail-title">Talk to the desk</p>
+      <p>Filings, listings and cross-border matters, in confidence.</p>
+      <a class="btn" href="/contact/">Request a consultation</a>
+      <div class="rail-links">
+        <a href="mailto:info@directlylisted.com">info@directlylisted.com</a>
+        <a href="https://wa.me/19495292500?text=Hello%20Mr.%20Altahawi%2C%20I%20would%20like%20to%20discuss%20a%20listing%20%2F%20filing%20matter.">WhatsApp +1 949-529-2500</a>
+      </div>
+    </div>'''
 
 
 def faq_items():
@@ -217,7 +230,10 @@ def shell(slug, h1, content, crumb_extra=None, extra_head=""):
     if slug in WIDE:
         body = f'{head}\n  <div class="page-body">\n{content}\n  </div>'
     else:
-        body = f'<div class="doc">\n{head}\n  <div class="entry">\n{content}\n  </div>\n</div>'
+        content, fig = swap_image(slug, content)
+        rail = ("    " + fig + "\n" if fig else "") + "    " + RAIL_CARD
+        body = (f'{head}\n  <div class="doc-grid">\n  <div class="entry">\n{content}\n  </div>\n'
+                f'  <aside class="doc-rail" aria-label="Contact">\n{rail}\n  </aside>\n  </div>')
     return f'''<!doctype html>
 <html lang="en-US">
 <head>
@@ -338,7 +354,6 @@ def main():
     for slug, content in pages.items():
         if slug not in VERBATIM:
             content = clean_dashes(content)
-        content = swap_image(slug, content)
         extra = faq_jsonld() + "\n" if slug == "faq" else ""
         crumb_extra = ("/record/", "Record and Regulatory History") if slug == "record/longfin-statement" else None
         out = ROOT / slug / "index.html"

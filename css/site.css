@@ -126,10 +126,17 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
 .page-head .crumb a:hover { text-decoration: underline; }
 .page-head h1 { font-size: var(--text-display-s); max-width: 24ch; }
 .page-head .rule { height: var(--rule-bar); margin-top: var(--space-lg); background: linear-gradient(to right, var(--color-accent) 96px, var(--color-ink) 96px); border: 0; }
-.doc { max-width: 66ch; margin-inline: auto; }
+.doc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: var(--space-2xl) var(--space-3xl); align-items: start; margin-bottom: var(--section-gap); }
+.doc-rail { position: sticky; top: var(--space-xl); display: grid; gap: var(--space-xl); }
+.rail-card { background: var(--color-plate); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); padding: var(--space-lg); }
+.rail-title { font-weight: 700; }
+.rail-card p { color: var(--color-ink-2); margin-bottom: var(--space-md); }
+.rail-card .rail-title { color: var(--color-ink); margin-bottom: var(--space-3xs); }
+.rail-links { display: grid; gap: var(--space-2xs); margin-top: var(--space-md); }
+.rail-links a { overflow-wrap: break-word; }
 .page-body { margin-bottom: var(--section-gap); }
 .page-body > p { max-width: 65ch; }
-.entry { max-width: 62ch; margin-bottom: var(--section-gap); }
+.entry { max-width: 72ch; margin-bottom: 0; }
 .entry p, .entry li, .card p, .card a { overflow-wrap: break-word; }
 .entry p { margin-bottom: var(--space-md); color: var(--color-ink-2); }
 .entry p strong { color: var(--color-ink); }
@@ -191,6 +198,8 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
 .float-btn { display: grid; place-items: center; width: 52px; height: 52px; background: var(--color-ink); color: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); transition: background-color var(--dur-short) var(--ease-out); }
 .float-btn:hover { background: var(--color-ink-2); }
 .float-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* the rail already carries the contact pair */
+body:has(.doc-rail) .float-actions { display: none; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-columns); }
 .duo p { max-width: none; }
 .duo .after-p { margin-top: 0; }
@@ -207,7 +216,8 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
   .split > .split-media, .split > .split-body, .split--flip > .split-media, .split--flip > .split-body { grid-column: 1 / -1; grid-row: auto; }
   .row { display: block; }
   .row p { margin-top: var(--space-xs); }
-  .pairlist, .gallery-grid, .contact-grid, .sitemap-grid, .duo { grid-template-columns: minmax(0, 1fr); }
+  .pairlist, .gallery-grid, .contact-grid, .sitemap-grid, .duo, .doc-grid { grid-template-columns: minmax(0, 1fr); }
+  .doc-rail { position: static; }
   .duo .after-p { margin-top: var(--space-md); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-about { grid-column: 1 / -1; }
