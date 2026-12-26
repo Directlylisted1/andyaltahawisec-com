@@ -9,6 +9,7 @@
 /* Hallmark · waive 49b · footer and index links wrap to two lines at 320px · an index column reads fine wrapped; shortening the link names would rename real pages */
 /* Hallmark · waive 77 (home close) · the close is a plain contact line per anatomy.md § hire; giving it a visual would decorate a sentence */
 /* Hallmark · waive 25 · prose measure is the scaffold's 65ch token; Onest sets ~85 to 89 characters in it · tightening below 62ch starves the documents */
+/* Hallmark · waive 83 (gallery) · the page is the user's photo archive; its content is the photographs */
 /* Hallmark · waive 79 (document pages) · a document's head is shallow by design and the prose follows immediately; Long Document posture */
 /* Hallmark · waive 77 (document pages) · record, statement and sitemap are single-purpose documents; adding sections would pad them */
 /* Hallmark · dropped the WP contact form (admin-post handler, nonce, honeypot) · static hosting has no PHP endpoint; contact is the plain email and WhatsApp the page already carried */
@@ -124,8 +125,12 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
 .page-head .crumb a { text-decoration: none; }
 .page-head .crumb a:hover { text-decoration: underline; }
 .page-head h1 { font-size: var(--text-display-s); max-width: 24ch; }
-.page-head .rule { height: var(--rule-bar); margin-top: var(--space-lg); background: var(--color-ink); border: 0; }
+.page-head .rule { height: var(--rule-bar); margin-top: var(--space-lg); background: linear-gradient(to right, var(--color-accent) 96px, var(--color-ink) 96px); border: 0; }
+.doc { max-width: 66ch; margin-inline: auto; }
+.page-body { margin-bottom: var(--section-gap); }
+.page-body > p { max-width: 65ch; }
 .entry { max-width: 62ch; margin-bottom: var(--section-gap); }
+.entry p, .entry li, .card p, .card a { overflow-wrap: break-word; }
 .entry p { margin-bottom: var(--space-md); color: var(--color-ink-2); }
 .entry p strong { color: var(--color-ink); }
 .entry h2 { margin: var(--space-2xl) 0 var(--space-md); font-size: var(--text-2xl); max-width: 36ch; }
@@ -143,7 +148,7 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
 .img-frame figcaption { padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- gallery ---------- */
-.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin-bottom: var(--section-gap); }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); margin-bottom: var(--section-gap); align-items: start; }
 .gallery-grid figure.card img { aspect-ratio: 4 / 5; }
 
 /* ---------- contact ---------- */
@@ -186,6 +191,9 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
 .float-btn { display: grid; place-items: center; width: 52px; height: 52px; background: var(--color-ink); color: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); box-shadow: var(--shadow-card); transition: background-color var(--dur-short) var(--ease-out); }
 .float-btn:hover { background: var(--color-ink-2); }
 .float-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-columns); }
+.duo p { max-width: none; }
+.duo .after-p { margin-top: 0; }
 
 /* ---------- reveal (one per page, script-scoped) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 40ms); }
@@ -199,7 +207,8 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
   .split > .split-media, .split > .split-body, .split--flip > .split-media, .split--flip > .split-body { grid-column: 1 / -1; grid-row: auto; }
   .row { display: block; }
   .row p { margin-top: var(--space-xs); }
-  .pairlist, .gallery-grid, .contact-grid, .sitemap-grid { grid-template-columns: minmax(0, 1fr); }
+  .pairlist, .gallery-grid, .contact-grid, .sitemap-grid, .duo { grid-template-columns: minmax(0, 1fr); }
+  .duo .after-p { margin-top: var(--space-md); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-about { grid-column: 1 / -1; }
   .footer-col, .footer-col--wide { grid-column: auto; }
@@ -213,6 +222,10 @@ figure.card figcaption b { display: block; color: var(--color-ink); font-weight:
   .js .masthead-nav.open { display: block; }
 }
 @media (max-width: 40rem) {
+  /* the dock becomes a bottom bar so running text never passes under it */
+  .float-actions { left: 0; right: 0; bottom: 0; grid-template-columns: 1fr 1fr; gap: 0; }
+  .float-btn { width: 100%; height: 48px; box-shadow: none; }
+  body { padding-bottom: 48px; }
   .spec thead { display: none; }
   .spec tbody tr { display: block; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
   .spec td, .spec td.code, .spec td.name { display: block; width: auto; border: 0; padding: var(--space-3xs) 0; }

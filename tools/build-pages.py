@@ -72,6 +72,9 @@ CANONICAL = {
 
 OG_IMG = {"gallery": "andy-altahawi-nyse-opening-bell.jpg"}
 
+# Board-like pages span the container; everything else reads as a centred document.
+WIDE = {"gallery", "sitemap", "contact"}
+
 
 def keywords():
     src = (PHP / "inc" / "seo-keywords.php").read_text(encoding="utf-8")
@@ -206,6 +209,15 @@ def shell(slug, h1, content, crumb_extra=None, extra_head=""):
     if crumb_extra:
         crumb += f'<a href="{crumb_extra[0]}">{crumb_extra[1]}</a> / '
     crumb += h1
+    head = f'''  <header class="page-head">
+    <p class="crumb">{crumb}</p>
+    <h1>{h1}</h1>
+    <hr class="rule">
+  </header>'''
+    if slug in WIDE:
+        body = f'{head}\n  <div class="page-body">\n{content}\n  </div>'
+    else:
+        body = f'<div class="doc">\n{head}\n  <div class="entry">\n{content}\n  </div>\n</div>'
     return f'''<!doctype html>
 <html lang="en-US">
 <head>
@@ -244,14 +256,7 @@ def shell(slug, h1, content, crumb_extra=None, extra_head=""):
 
 <main id="main">
 <div class="container">
-  <header class="page-head">
-    <p class="crumb">{crumb}</p>
-    <h1>{h1}</h1>
-    <hr class="rule">
-  </header>
-  <div class="entry">
-{content}
-  </div>
+{body}
 </div>
 </main>
 
