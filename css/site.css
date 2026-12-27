@@ -22,22 +22,22 @@
 
 /* ---------- masthead ---------- */
 .masthead { border-bottom: var(--rule-bar) solid var(--color-ink); background: var(--color-paper); }
-.masthead .container { display: grid; justify-items: center; gap: var(--space-md); padding-block: var(--space-lg) 0; }
+.masthead .container { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); padding-block: var(--space-sm); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 44px; height: 44px; border: var(--rule-bar) solid var(--color-ink); background: var(--color-plate); font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); letter-spacing: var(--tracking-display); }
 .brand-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); letter-spacing: var(--tracking-display); line-height: 1; }
 .brand-tag { display: block; margin-top: var(--space-3xs); font-size: var(--text-sm); color: var(--color-muted); }
-.masthead-nav { justify-self: stretch; border-top: var(--rule-hair) solid var(--color-rule); }
-.masthead-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-lg); margin: 0; padding: var(--space-sm) 0; list-style: none; }
+.masthead-nav { flex: 1 1 auto; }
+.masthead-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--space-2xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .masthead-nav a { padding: var(--space-2xs) 0; font-weight: 500; font-size: var(--text-sm); text-decoration: none; }
 .masthead-nav a:hover, .masthead-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-.masthead-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-xl); margin: calc(-1 * var(--space-xs)) 0 0; padding-bottom: var(--space-sm); font-size: var(--text-sm); }
+.masthead-contact { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2xs) var(--space-lg); margin: 0 0 0 auto; font-size: var(--text-sm); }
 .masthead-contact a { color: var(--color-ink-2); text-decoration: none; }
 .masthead-contact a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .nav-toggle { display: none; }
 
 /* ---------- hero (banner marquee) ---------- */
-.hero { padding-block: var(--space-3xl) var(--space-2xl); }
+.hero { padding-block: var(--space-2xl) var(--space-xl); }
 .hero h1 { max-width: none; font-size: clamp(2.625rem, 7vw, 6.5rem); }
 .hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-xl); }
@@ -227,9 +227,9 @@ body:has(.doc-rail) .float-actions { display: none; }
   .footer-col, .footer-col--wide { grid-column: auto; }
   .creds > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
   .spec td.name { font-size: var(--text-md); }
-  .masthead-nav ul { justify-content: flex-start; }
-  .masthead .container { justify-items: start; }
-  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; position: absolute; top: var(--space-lg); right: var(--gutter); width: 44px; height: 44px; border: var(--rule-bar) solid var(--color-ink); background: var(--color-plate); color: var(--color-ink); cursor: pointer; }
+  .masthead-nav { flex-basis: 100%; }
+  .masthead-contact { flex-basis: 100%; justify-content: flex-start; margin-left: 0; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; position: absolute; top: var(--space-sm); right: var(--gutter); width: 44px; height: 44px; border: var(--rule-bar) solid var(--color-ink); background: var(--color-plate); color: var(--color-ink); cursor: pointer; }
   .masthead { position: relative; }
   .js .masthead-nav { display: none; }
   .js .masthead-nav.open { display: block; }
